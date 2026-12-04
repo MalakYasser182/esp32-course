@@ -1,5 +1,5 @@
 //Question 1 : Score Validator function
-bool scoreChecker(int score ){
+void scoreChecker(int score ){
    if (score >= 0 && score <= 100 )
    {
     if (score >= 90 )
@@ -12,15 +12,12 @@ bool scoreChecker(int score ){
        Serial.print("Grade: D ");
     else 
        Serial.print("Grade: F ");
-    return 1 ;
    }
    else 
    {
    Serial.print("Invalid score! ");
-   return 0 ;
    }
 }
-
 void setup() {
   Serial.begin(115200);
 
@@ -70,7 +67,7 @@ void setup() {
   Serial.println();
   for (int i = 0 ; i < 6 ; i++ ){
     Serial.printf("Score %d: %d " ,i+1 ,arr4[i]);
-    if (scoreChecker(arr4[i])){
+    if (arr4[i]) >= 0 && arr4[i] <= 100 ){
     for (int j = 0 ; j < (arr4[i]/10) ; j++)
        Serial.print("*");
     }
